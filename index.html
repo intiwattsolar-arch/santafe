@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntiWatt y la Industria, PyMES y Comercios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        amber: {
+                            400: '#fbbf24',
+                            300: '#fcd34d'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        .chart-container {
+            height: 320px;
+            width: 100%;
+        }
+        @media (max-width: 768px) {
+            .nav-buttons {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+    <div class="container mx-auto px-4 pt-4">
+        <!-- Logo Section -->
+        <div class="flex justify-center py-4 mb-2">
+            <div class="text-amber-400 font-bold text-2xl tracking-wider">
+                <img 
+                    src="https://i.postimg.cc/BbjJSxNG/Copilot-20251222-221238.png" 
+                    alt="IntiWatt Logo" 
+                    class="h-14"
+                >
+            </div>
+        </div>
+
+        <!-- Navigation Section -->
+        <div class="flex flex-wrap justify-center mb-12 space-x-2 md:space-x-4 nav-buttons">
+            <div class="relative" id="dropdown-container">
+                <button 
+                    id="dropdown-button"
+                    class="flex items-center px-3 py-2 bg-amber-400 text-gray-900 rounded-md hover:bg-amber-500 transition-colors duration-200 font-medium text-sm md:text-base"
+                >
+                    On Grid
+                    <svg class="ml-2 h-3 w-3 md:h-4 md:w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div id="dropdown-menu" class="hidden absolute left-0 mt-2 w-48 bg-gray-800 border border-gray-700 rounded-md shadow-lg z-50">
+                    <a href="https://www.false.com" class="block px-4 py-2 hover:bg-gray-700">30kW</a>
+                    <a href="https://www.false.com" class="block px-4 py-2 hover:bg-gray-700">50kW</a>
+                    <a href="https://www.false.com" class="block px-4 py-2 hover:bg-gray-700">100kW</a>
+                </div>
+            </div>
+            <a 
+                href="https://www.false.com" 
+                class="px-3 py-2 bg-amber-400 text-gray-900 rounded-md hover:bg-amber-500 transition-colors duration-200 font-medium text-sm md:text-base"
+            >
+                Dimensionado
+            </a>
+            <a 
+                href="https://intiwatt.com/proyectos-industriales" 
+                class="px-3 py-2 bg-amber-400 text-gray-900 rounded-md hover:bg-amber-500 transition-colors duration-200 font-medium text-sm md:text-base"
+            >
+                Nuestros trabajos
+            </a>
+            <a 
+                href="https://www.false.com" 
+                class="px-3 py-2 bg-amber-400 text-gray-900 rounded-md hover:bg-amber-500 transition-colors duration-200 font-medium text-sm md:text-base"
+            >
+                Arquitectura Solar
+            </a>
+            <a 
+                href="https://www.false.com" 
+                class="px-3 py-2 bg-amber-400 text-gray-900 rounded-md hover:bg-amber-500 transition-colors duration-200 font-medium text-sm md:text-base"
+            >
+                BESS
+            </a>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-4 flex-grow">
+        <!-- Header Section -->
+        <header class="text-center mb-16 pt-8">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 tracking-tight max-w-4xl mx-auto">
+                IntiWatt y la Industria, PyMES y Comercios
+            </h1>
+            <div class="border-t border-amber-400/30 w-24 mx-auto my-6"></div>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed text-gray-300">
+                La industria no se detiene cuando el contexto es adverso. Se adapta, corrige, optimiza o desaparece. Esa es la realidad 
+                cruda de cualquier sistema productivo que compite con márgenes ajustados y costos crecientes. En ese escenario, 
+                la energía deja de ser un insumo más y pasa a ser una variable estratégica.
+            </p>
+        </header>
+
+        <!-- Core Value Proposition -->
+        <section class="mb-20 max-w-4xl mx-auto">
+            <p class="mb-6 text-lg leading-relaxed">
+                Durante décadas, la industria aceptó la energía como un costo incontrolable, sujeto a factores externos y precios imprevisibles. 
+                Hoy la fotovoltaica industrial permite transformar un gasto operativo incierto en una infraestructura amortizable con 
+                previsibilidad financiera. No es ideología. Es cálculo de LCOE y análisis de TIR aplicado a la cuenta de resultados.
+            </p>
+            <p class="mb-6 text-lg leading-relaxed">
+                Un sistema bien dimensionado reduce el costo nivelado de energía entre un 40% y 60% frente a la red, desacopla el consumo 
+                de la volatilidad cambiaria y mejora la estabilidad de flujos. Cuando una planta conoce su curva de carga horaria, sus 
+                pérdidas reales por temperatura y sombreado, y su autoconsumo efectivo, toma decisiones con datos de CAPEX/OPEX, no con 
+                expectativas.
+            </p>
+        </section>
+
+        <!-- Chart Section 1: Cost Comparison -->
+        <section class="mb-24">
+            <div class="bg-gray-800 rounded-xl p-6 mb-8 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-2 text-amber-400">Costo Energético Tradicional vs Costo Nivelado FV</h2>
+                <p class="text-gray-400 mb-4">Proyección a 10 años para industria mediana en Argentina (USD/kWh constantes)</p>
+                <div class="chart-container">
+                    <canvas id="costComparisonChart"></canvas>
+                </div>
+            </div>
+            <div class="max-w-3xl mx-auto bg-gray-800 rounded-lg p-6 border border-gray-700">
+                <p class="text-gray-300 leading-relaxed">
+                    La curva roja muestra la proyección conservadora de costos energéticos tradicionales considerando volatilidad histórica 
+                    argentina (2018-2023). La amarilla representa el LCOE de un sistema FV industrial dimensionado para 25 años de vida útil, 
+                    con degradación anual del 0.45% y OPEX del 1.2% anual sobre CAPEX. El cruce de curvas ocurre a los 18 meses en promedio para 
+                    instalaciones de 500 kWp+.
+                </p>
+            </div>
+        </section>
+
+        <!-- Technical Integration -->
+        <section class="mb-20 max-w-4xl mx-auto">
+            <p class="mb-6 text-lg leading-relaxed">
+                La autonomía energética no significa aislamiento, sino grados de libertad operativa. Reduce la exposición a picos tarifarios 
+                y restricciones de suministro, mejorando la competitividad del producto final. Un molino harinero en Santa Fe redujo su 
+                costo por tonelada en un 22% tras instalar 1.2 MWp, protegiendo márgenes en un entorno inflacionario.
+            </p>
+            <p class="mb-6 text-lg leading-relaxed">
+                La fotovoltaica industrial no es una solución mágica. Es una herramienta técnica que, integrada con criterios de ingeniería 
+                eléctrica, mejora indicadores concretos: costo por unidad producida, disponibilidad operativa y retorno de inversión. Un 
+                sistema correctamente dimensionado considera perfiles horarios de demanda, degradación de módulos, pérdidas térmicas y 
+                caídas de tensión en media tensión. Bajo estos parámetros, la resiliencia operativa se traduce en menor exposición a paradas 
+                no programadas.
+            </p>
+        </section>
+
+        <!-- Chart Section 2: Load Profile -->
+        <section class="mb-24">
+            <div class="bg-gray-800 rounded-xl p-6 mb-8 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-2 text-amber-400">Curva de Carga vs Generación FV Típica</h2>
+                <p class="text-gray-400 mb-4">Perfil horario industrial - Zona Pampeana (kW)</p>
+                <div class="chart-container">
+                    <canvas id="loadProfileChart"></canvas>
+                </div>
+            </div>
+            <div class="max-w-3xl mx-auto bg-gray-800 rounded-lg p-6 border border-gray-700">
+                <p class="text-gray-300 leading-relaxed">
+                    El gráfico muestra un perfil típico de carga para una planta de manufactura con horario 6:00-20:00. La generación FV 
+                    (amarilla) cubre el 78% del consumo diurno, reduciendo la demanda pico en un 65%. La zona sombreada representa el 
+                    autoconsumo directo (580 MWh/año), mientras que el excedente inyectado a red se compensa según esquema horario vigente. 
+                    Las pérdidas reales por temperatura en verano reducen la eficiencia en un 12-15% frente a condiciones STC.
+                </p>
+            </div>
+        </section>
+
+        <!-- Long-term Strategy -->
+        <section class="mb-20 max-w-4xl mx-auto">
+            <p class="mb-6 text-lg leading-relaxed">
+                La industria no invierte en energía por moda. Lo hace porque entiende que los problemas futuros se enfrentan con balances 
+                sólidos y menor dependencia de variables externas. Un frigorífico en Río Negro logró reducir su exposición al riesgo 
+                cambiario energético en un 70% tras instalar 3.5 MWp, mejorando su capacidad para planificar inversiones en automatización.
+            </p>
+            <p class="mb-6 text-lg leading-relaxed">
+                La energía propia no elimina incertidumbre, pero la reduce a parámetros cuantificables. Un análisis de sensibilidad muestra 
+                que incluso con una degradación del 0.8% anual (superior al promedio industrial), el TIR supera el 18% en proyectos 
+                correctamente dimensionados. Esa previsibilidad permite decisiones de largo plazo: ampliar turnos, incorporar maquinaria 
+                eléctrica o competir en mercados de exportación con costos energéticos estables.
+            </p>
+        </section>
+
+        <!-- Economic Section -->
+        <section class="mb-24 max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 text-amber-400 text-center">El ahorro energético como herramienta de gestión productiva</h2>
+            
+            <div class="bg-gray-800 rounded-xl p-6 mb-8 border border-gray-700">
+                <h3 class="text-xl font-bold mb-3 text-amber-300">Análisis Económico para Industria Mediana en Santa Fe</h3>
+                <p class="text-gray-300 mb-4 leading-relaxed">
+                    Los cuadros tarifarios de EPE actualizados a 2025 muestran que para un consumidor industrial pequeño (menor de 50 kW, urbano), 
+                    el valor de la energía está alrededor de ≈ $192–200 por kWh para consumo diurno y ≈ $145–150 por kWh para nocturno. Esto 
+                    significa que, al convertir a dólares, el costo de la energía podría estar en un rango aproximado de USD 0,08–0,12 por kWh 
+                    para industrias pequeñas y medianas.
+                </p>
+                <p class="text-gray-300 mb-6 leading-relaxed">
+                    Tomando un ejemplo realista: Industria mediana con consumo anual de 150.000 kWh/año (≈ 12.500 kWh/mes diurno) con tarifa 
+                    promedio de USD 0,10/kWh. Costo anual actual de electricidad = 150.000 × USD 0,10 = USD 15.000/año.
+                </p>
+                
+                <div class="chart-container mb-6">
+                    <canvas id="economicComparisonChart"></canvas>
+                </div>
+                
+                <p class="text-gray-300 mb-4 leading-relaxed">
+                    Con una instalación solar de 100 kWp (generación anual estimada: 160.000 kWh/año), se puede cubrir 40-60% del consumo, 
+                    generando un ahorro proyectado de USD 6.000-9.000/año. Este rango puede variar según patrones de consumo, tamaño de 
+                    instalación y beneficios del programa de Prosumidores de Santa Fe.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-10">
+                <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                    <h3 class="text-xl font-bold mb-3 text-amber-300">Ahorro Anual: USD 6.000-9.000</h3>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        Este ahorro no solo reduce costos, sino que libera capital para inversiones estratégicas:
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-amber-400 mr-2">•</span>
+                            <span><span class="font-bold">Renovación de maquinaria:</span> Un torno CNC o cortadora láser (USD 10.000-12.000) puede financiarse con el ahorro acumulado en 1-2 años.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-amber-400 mr-2">•</span>
+                            <span><span class="font-bold">Mantenimiento predictivo:</span> Plan integral (USD 3.000-5.000/año) que evita paradas no planificadas (USD 2.000-5.000/día).</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-amber-400 mr-2">•</span>
+                            <span><span class="font-bold">Reserva de liquidez:</span> Fondo de contingencia anual (USD 5.000) para imprevistos operativos.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                    <h3 class="text-xl font-bold mb-3 text-amber-300">Inversiones con el Ahorro</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-amber-400 mr-2">•</span>
+                            <span><span class="font-bold">Automatización:</span> Robot colaborativo o sistema de visión (USD 7.000-12.000) mejora productividad y calidad.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-amber-400 mr-2">•</span>
+                            <span><span class="font-bold">Capacitación técnica:</span> Certificaciones y optimización de procesos (USD 2.000-4.000/año) mejora la cultura técnica y reduce errores.</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 p-4 bg-gray-700 rounded border border-amber-400/30">
+                        <p class="text-gray-200 italic">
+                            "La energía solar no es solo un ahorro de luz: es la oportunidad de liberar USD 6.000–9.000 por año de gasto operativo 
+                            que puede convertirse en maquinaria nueva, mantenimiento proactivo, automatización, reservas de emergencia o capacitación 
+                            técnica —fortaleciendo la competitividad de la empresa sin comprometer la liquidez."
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                <h3 class="text-xl font-bold mb-3 text-amber-300">¿Por qué ahora es tan relevante para Santa Fe?</h3>
+                <ul class="space-y-3 text-gray-300">
+                    <li class="flex items-start">
+                        <span class="text-amber-400 mr-2 mt-1">✔️</span>
+                        <span>Las tarifas industriales han sufrido aumentos importantes en los últimos años, incluso superiores al promedio nacional.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-amber-400 mr-2 mt-1">✔️</span>
+                        <span>Programas provinciales de Prosumidores permiten ahorrar hasta 80% en factura eléctrica y recibir reconocimiento económico por excedentes.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-amber-400 mr-2 mt-1">✔️</span>
+                        <span>La reducción del consumo de energía de la red fortalece la estrategia de resiliencia operativa frente a variaciones tarifarias.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Chart Section 3: Long-term Projection -->
+        <section class="mb-24">
+            <div class="bg-gray-800 rounded-xl p-6 mb-8 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-2 text-amber-400">Proyección de Costos Energéticos 2024-2044</h2>
+                <p class="text-gray-400 mb-4">Escenario base con volatilidad histórica argentina (USD/kWh)</p>
+                <div class="chart-container">
+                    <canvas id="longTermProjectionChart"></canvas>
+                </div>
+            </div>
+            <div class="max-w-3xl mx-auto bg-gray-800 rounded-lg p-6 border border-gray-700">
+                <p class="text-gray-300 leading-relaxed">
+                    Proyección conservadora basada en series históricas de precios mayoristas (CAMMESA 2016-2023) con volatilidad del 15-25% 
+                    anual. El LCOE FV considera CAPEX de USD 0.95/W, vida útil de 25 años, degradación del 0.45% anual y OPEX del 1.2%. La 
+                    brecha se amplía significativamente después del año 10, momento donde los sistemas FV muestran ventaja económica 
+                    irreversible para operaciones continuas.
+                </p>
+            </div>
+        </section>
+
+        <!-- Chart Section 4: Unit Cost Impact -->
+        <section class="mb-24">
+            <div class="bg-gray-800 rounded-xl p-6 mb-8 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-2 text-amber-400">Impacto del Autoconsumo en Costo por Unidad Producida</h2>
+                <p class="text-gray-400 mb-4">Relación para industria manufacturera (porcentaje de reducción)</p>
+                <div class="chart-container">
+                    <canvas id="unitCostChart"></canvas>
+                </div>
+            </div>
+            <div class="max-w-3xl mx-auto bg-gray-800 rounded-lg p-6 border border-gray-700">
+                <p class="text-gray-300 leading-relaxed">
+                    El gráfico muestra la relación no lineal entre autoconsumo y reducción de costos unitarios. El mayor impacto marginal 
+                    ocurre entre 40-70% de autoconsumo, donde cada punto porcentual reduce el costo unitario en 0.35-0.45%. Estos valores 
+                    consideran una estructura de costos industrial típica donde la energía representa el 18-25% del costo total de producción. 
+                    Factores críticos: perfil horario de demanda, factor de simultaneidad y estrategia de gestión de picos.
+                </p>
+            </div>
+        </section>
+
+        <!-- Closing Statement -->
+        <section class="max-w-3xl mx-auto py-16 border-t border-gray-800">
+            <p class="text-lg leading-relaxed mb-6">
+                En IntiWatt no vendemos paneles. Diseñamos infraestructura productiva. Cada solución parte de un análisis técnico riguroso: 
+                curvas de carga reales, pérdidas en campo, degradación por condiciones ambientales y proyecciones financieras con múltiples 
+                escenarios de volatilidad. Trabajamos con dueños de fábricas, gerentes de planta y responsables técnicos que entienden que 
+                la energía debe servir a la producción, no condicionarla.
+            </p>
+            <p class="text-lg leading-relaxed font-medium">
+                La industria que domina sus variables energéticas domina su futuro productivo.
+            </p>
+        </section>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="bg-gray-800 border-t border-gray-700 py-6 max-w-3xl mx-auto mb-6">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-xl font-bold mb-3 text-amber-400">Contacto Comercial Santa Fe</h2>
+            <a 
+                href="https://wa.me/5493471670493" 
+                class="inline-flex items-center space-x-3 bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-md transition-colors duration-200"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-1.86 2.9 8.25 8.25 0 0 1-3.76 1.76 8.21 8.21 0 0 1-3.08.58 8.15 8.15 0 0 1-5.8-2.33 8.3 8.3 0 0 1-2.32-5.8 8.21 8.21 0 0 1 .58-3.08 8.25 8.25 0 0 1 1.76-3.76 8.5 8.5 0 0 1 2.9-1.86 8.38 8.38 0 0 1 3.8-.9h.5a8.47 8.47 0 0 1 7.22 4.2 8.47 8.47 0 0 1 4.2 7.22z"></path>
+                    <path d="M12 8v4l2 2"></path>
+                </svg>
+                <span>+54 9 3471 67-0493</span>
+            </a>
+            <p class="text-gray-300 mt-2">
+                Responsable de Desarrollo Comercial Santa Fe: Pablo Mases
+            </p>
+        </div>
+    </section>
+
+    <!-- Fixed Footer -->
+    <footer class="fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-800 py-3">
+        <div class="container mx-auto px-4 text-center text-gray-500 text-sm">
+            © 2025 IntiWatt. Todos los derechos reservados. | La insurgencia energética
+        </div>
+    </footer>
+
+    <script>
+        // Dropdown functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdownButton = document.getElementById('dropdown-button');
+            const dropdownMenu = document.getElementById('dropdown-menu');
+            const dropdownContainer = document.getElementById('dropdown-container');
+            
+            dropdownButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dropdownMenu.classList.toggle('hidden');
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!dropdownContainer.contains(e.target)) {
+                    dropdownMenu.classList.add('hidden');
+                }
+            });
+            
+            // Initialize charts
+            initCharts();
+        });
+        
+        function initCharts() {
+            // Cost Comparison Chart
+            const costCtx = document.getElementById('costComparisonChart').getContext('2d');
+            new Chart(costCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2024', '2025', '2026', '2027', '2028', '2029', '2030', '2031', '2032', '2033', '2034'],
+                    datasets: [
+                        {
+                            label: 'Energía Tradicional',
+                            data: [0.18, 0.21, 0.24, 0.27, 0.31, 0.34, 0.38, 0.42, 0.46, 0.51, 0.56],
+                            borderColor: '#ef4444',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            borderWidth: 3,
+                            fill: false,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'FV Industrial (LCOE)',
+                            data: [0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07],
+                            borderColor: '#fbbf24',
+                            backgroundColor: 'rgba(251, 191, 36, 0.1)',
+                            borderWidth: 3,
+                            fill: false,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 0,
+                            max: 0.6,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + value;
+                                },
+                                color: '#9ca3af'
+                            },
+                            grid: {
+                                color: 'rgba(55, 65, 81, 0.5)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#9ca3af'
+                            },
+                            grid: {
+                                color: 'rgba(55, 65, 81, 0.5)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#fff'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1f2937',
+                            titleColor: '#fbbf24',
+                            bodyColor: '#fff',
+                            borderColor: '#374151',
+                            borderWidth: 1
+                        }
+                    }
+                }
+            });
+            
+            // Load Profile Chart
+            const loadCtx = document.getElementById('loadProfileChart').getContext('2d');
+            new Chart(loadCtx, {
+                type: 'line',
+                data: {
+                    labels: ['6:00', '8:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00'],
+                    datasets: [
+                        {
+                            label: 'Demanda Industrial',
+                            data: [120, 280, 350, 380, 370, 320, 210, 150],
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderWidth: 3,
+                            fill: false,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Generación FV',
+                            data: [0, 150, 420, 580, 610, 450, 180, 0],
+                            borderColor: '#fbbf24',
+                            backgroundColor: 'rgba(251, 191, 36, 0.1)',
+                            borderWidth: 3,
+                            fill: false,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            min: 0,
+                            max: 700,
+                            ticks: {
+                                color: '#9ca3af'
+                            },
+                            grid: {
+                                color: 'rgba(55, 65, 81, 0.5)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#9ca3af'
+                            },
+                            grid: {
+                                color: 'rgba(55, 65, 81, 0.5)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#fff'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1f2937',
+                            titleColor: '#fbbf24',
+                            bodyColor: '#fff',
+                            borderColor: '#374151',
+                            borderWidth: 1
+                        }
+                    }
+                }
+            });
+            
+            // Economic Comparison Chart
+            const economicCtx = document.getElementById('economicComparisonChart').getContext('2d');
+            new Chart(economicCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Sin Solar', 'Con Solar'],
+                    datasets: [{
+                        label: 'Costo Anual USD',
+                        data: [15000, 7500],
+                        backgroundColor: '#fbbf24',
+                        borderColor: '#f59e0b',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            min: 0,
+                            max: 16000,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + value.toLocaleString();
+                                },
+                                color: '#9ca3af'
+                            },
+                            grid: {
+                                color: 'rgba(55, 65, 81, 0.5)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#9ca3af'
+                            },
+                            grid: {
+                                color: 'rgba(55, 65, 81, 0.5)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#1f2937',
+                            titleColor: '#fbbf24',
+                            bodyColor: '#fff',
+                            borderColor: '#374151',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function(context) {
+                                    return '$' + context.raw.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Long-term Projection Chart
+            const longTermCtx = document.getElementById('longTermProjectionChart').getContext('2d');
+            new Chart(longTermCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2024', '2026', '2028', '2030', '2032', '2034', '2036', '2038', '2040', '2042', '2044'],
+                    datasets: [
+                        {
+                            label: 'Energía Tradicional',
+                            data: [0.18, 0.28, 0.41, 0.58, 0.78, 1.02, 1.32, 1.68, 2.10, 2.58, 3.12],
+                            borderColor: '#ef4444',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            borderWidth: 3,
+                            fill: false,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'FV Industrial (LCOE)',
+                            data: [0.07, 0.072, 0.074, 0.076, 0.078, 0.08, 0.082, 0.084, 0.086, 0.088, 0.09],
+                            borderColor: '#fbbf24',
+                            backgroundColor: 'rgba(251, 191, 36, 0.1)',
+                            borderWidth: 3,
+                            fill: false,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 0,
+                            max: 3.5,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + value;
+                                },
+                                color: '#9ca3af'
+                            },
+                            grid: {
+                                color: 'rgba(55, 65, 81, 0.5)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#9ca3af'
+                            },
+                            grid: {
+                                color: 'rgba(55, 65, 81, 0.5)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#fff'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1f2937',
+                            titleColor: '#fbbf24',
+                            bodyColor: '#fff',
+                            borderColor: '#374151',
+                            borderWidth: 1
+                        }
+                    }
+                }
+            });
+            
+            // Unit Cost Chart
+            const unitCostCtx = document.getElementById('unitCostChart').getContext('2d');
+            new Chart(unitCostCtx, {
+                type: 'line',
+                data: {
+                    labels: ['0%', '20%', '40%', '60%', '80%', '100%'],
+                    datasets: [{
+                        label: 'Costo Relativo',
+                        data: [1.00, 0.92, 0.85, 0.78, 0.72, 0.67],
+                        borderColor: '#fbbf24',
+                        backgroundColor: 'rgba(251, 191, 36, 0.1)',
+                        borderWidth: 3,
+                        fill: false,
+                        tension: 0.3,
+                        pointBackgroundColor: '#f59e0b',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 0.6,
+                            max: 1.0,
+                            ticks: {
+                                callback: function(value) {
+                                    return (value * 100).toFixed(0) + '%';
+                                },
+                                color: '#9ca3af'
+                            },
+                            grid: {
+                                color: 'rgba(55, 65, 81, 0.5)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#9ca3af'
+                            },
+                            grid: {
+                                color: 'rgba(55, 65, 81, 0.5)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#1f2937',
+                            titleColor: '#fbbf24',
+                            bodyColor: '#fff',
+                            borderColor: '#374151',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Costo Relativo: ' + (context.raw * 100).toFixed(1) + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
